@@ -1,0 +1,419 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Archivo", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "Archivo", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-primary-black: #171717;
+  --color-charcoal: #333333;
+  --color-medium-grey: #777777;
+  --color-light-grey: #BDBDBD;
+  --color-off-white: #F2F2F2;
+  --color-pure-white: #FFFFFF;
+  --color-border-light: #E0E0E0;
+  --color-border-dark: #383838;
+
+  /* Semantic aliases preserved for existing utility classes */
+  --color-ink: #171717;
+  --color-paper: #FFFFFF;
+  --color-room: #F2F2F2;
+  --color-neon: #171717;
+  --color-ember: #171717;
+}
+
+:root {
+  --primary-black: #171717;
+  --charcoal: #333333;
+  --medium-grey: #777777;
+  --light-grey: #BDBDBD;
+  --off-white: #F2F2F2;
+  --pure-white: #FFFFFF;
+  --border-light: #E0E0E0;
+  --border-dark: #383838;
+  --ink: #171717;
+  --paper: #FFFFFF;
+}
+
+@layer base {
+  html {
+    background-color: var(--pure-white);
+    color: var(--primary-black);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--pure-white);
+    color: var(--primary-black);
+    overflow-x: clip;
+  }
+}
+
+/* =========================================================
+   STRIVO Typography Primitives
+   ========================================================= */
+.display {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-stretch: 62.5%;
+  font-variation-settings: "wdth" 62.5;
+  line-height: 0.82;
+  letter-spacing: -0.02em;
+  word-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Outline stroke for dark editorial campaign sections */
+.kr-stroke {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.72);
+}
+
+/* Outline stroke for light studio sections */
+.kr-stroke-light {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(23, 23, 23, 0.55);
+}
+
+/* =========================================================
+   Navigation Brackets & Interactive Sheen
+   ========================================================= */
+.kr-bracket::before,
+.kr-bracket::after {
+  opacity: 0.4;
+  transition: opacity 0.25s ease;
+}
+
+.kr-bracket::before {
+  content: "[ ";
+}
+
+.kr-bracket::after {
+  content: " ]";
+}
+
+.kr-bracket:hover::before,
+.kr-bracket:hover::after,
+.kr-bracket.is-on::before,
+.kr-bracket.is-on::after {
+  opacity: 1;
+}
+
+.kr-shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.kr-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 35%,
+    rgba(255, 255, 255, 0.35) 50%,
+    transparent 65%
+  );
+  transform: translateX(-120%);
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.kr-shine:hover::after {
+  transform: translateX(120%);
+}
+
+/* =========================================================
+   Film Grain Atmosphere (.kr-grain)
+   ========================================================= */
+.kr-grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.035;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 180px 180px;
+}
+
+/* =========================================================
+   Header Live Dot, Fade-In & Bag Counter Pop
+   ========================================================= */
+@keyframes kr-live-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 0 0 rgba(23, 23, 23, 0.4);
+  }
+  50% {
+    opacity: 0.55;
+    box-shadow: 0 0 0 5px rgba(23, 23, 23, 0);
+  }
+}
+
+.kr-live {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background-color: #171717;
+  animation: kr-live-pulse 2.2s ease-in-out infinite;
+}
+
+@keyframes kr-fadein {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.kr-fadein {
+  animation: kr-fadein 0.6s 0.15s both cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes kr-pop {
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(1.38);
+  }
+  70% {
+    transform: scale(0.92);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.kr-pop {
+  animation: kr-pop 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* =========================================================
+   KERB-Style 3D Circular Ring Stage, Glass Panels & Specks
+   ========================================================= */
+.kr-stage {
+  perspective: 1350px;
+  perspective-origin: 50% 48%;
+}
+
+.kr-ring {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.kr-panel {
+  border-radius: 18px;
+  overflow: hidden;
+  backface-visibility: visible;
+  box-shadow:
+    inset 0 0 0 1px #E0E0E0,
+    0 24px 48px -18px rgba(23, 23, 23, 0.18);
+  -webkit-box-reflect: below 14px
+    linear-gradient(transparent 68%, rgba(23, 23, 23, 0.12));
+}
+
+.kr-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(
+    118deg,
+    transparent calc(var(--sheen, 30%) - 24%),
+    rgba(255, 255, 255, 0.55) var(--sheen, 30%),
+    transparent calc(var(--sheen, 30%) + 24%)
+  );
+}
+
+.kr-panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow:
+    inset 0 1px rgba(255, 255, 255, 0.9),
+    inset 0 0 0 1px rgba(23, 23, 23, 0.08),
+    inset 0 -24px 44px -24px rgba(23, 23, 23, 0.1);
+}
+
+@keyframes kr-speck-float {
+  0% {
+    transform: translate3d(0, 12vh, 0);
+    opacity: 0;
+  }
+  15% {
+    opacity: var(--speck-o, 0.45);
+  }
+  85% {
+    opacity: var(--speck-o, 0.45);
+  }
+  100% {
+    transform: translate3d(var(--dx, 10px), -108vh, 0);
+    opacity: 0;
+  }
+}
+
+.kr-speck {
+  position: absolute;
+  border-radius: 9999px;
+  background-color: rgba(119, 119, 119, 0.45);
+  pointer-events: none;
+  animation: kr-speck-float var(--dur, 12s) linear var(--delay, 0s) infinite;
+}
+
+/* =========================================================
+   Section 03: Manifesto Word Illumination on #F2F2F2 Light Surface
+   Base unlit stop stays >= 4.5:1 contrast (#666666 on #F2F2F2) while still
+   illuminating crisply to #171717 as the user scrolls.
+   ========================================================= */
+.kr-word {
+  color: color-mix(in oklab, #171717 calc(58% + var(--lit, 0) * 42%), #F2F2F2);
+  transition: color 0.12s linear;
+}
+
+.kr-grad {
+  color: color-mix(in oklab, #333333 calc(62% + var(--lit, 0) * 38%), #F2F2F2);
+  transition: color 0.12s linear;
+}
+
+.kr-hot {
+  color: color-mix(in oklab, #171717 calc(62% + var(--lit, 0) * 38%), #F2F2F2);
+  transition: color 0.12s linear;
+}
+
+.kr-lime {
+  color: color-mix(in oklab, #333333 calc(62% + var(--lit, 0) * 38%), #F2F2F2);
+  transition: color 0.12s linear;
+}
+
+/* =========================================================
+   Section 06: Classified Drop Flashlight Mask (Dark Charcoal Launch Room)
+   ========================================================= */
+.kr-room-dark {
+  background:
+    radial-gradient(
+      460px circle at var(--tx, 50%) var(--ty, 55%),
+      rgba(242, 242, 242, 0.14),
+      rgba(189, 189, 189, 0.05) 42%,
+      transparent 70%
+    ),
+    radial-gradient(ellipse 80% 60% at 50% 55%, #333333 0%, #1F1F1F 66%, #171717 100%);
+}
+
+.kr-lit {
+  -webkit-mask-image: radial-gradient(
+    circle 210px at var(--sx, 50%) var(--sy, 50%),
+    #000 40%,
+    transparent 72%
+  );
+  mask-image: radial-gradient(
+    circle 210px at var(--sx, 50%) var(--sy, 50%),
+    #000 40%,
+    transparent 72%
+  );
+}
+
+.kr-corner-box {
+  position: relative;
+}
+
+.kr-corner-box::before,
+.kr-corner-box::after {
+  content: "";
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  pointer-events: none;
+}
+
+.kr-corner-box::before {
+  top: -1px;
+  left: -1px;
+  border-top: 1px solid rgba(189, 189, 189, 0.65);
+  border-left: 1px solid rgba(189, 189, 189, 0.65);
+}
+
+.kr-corner-box::after {
+  right: -1px;
+  bottom: -1px;
+  border-right: 1px solid rgba(189, 189, 189, 0.65);
+  border-bottom: 1px solid rgba(189, 189, 189, 0.65);
+}
+
+/* =========================================================
+   Section 07 & Shop: Clean Light Monochrome Shelf & Beam
+   ========================================================= */
+.kr-wall-cone {
+  background: linear-gradient(
+    180deg,
+    rgba(189, 189, 189, 0.28) 0%,
+    rgba(224, 224, 224, 0.1) 60%,
+    transparent 100%
+  );
+  clip-path: polygon(36% 0%, 64% 0%, 100% 100%, 0% 100%);
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    #000 28%,
+    #000 76%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    #000 28%,
+    #000 76%,
+    transparent 100%
+  );
+}
+
+.kr-shelf-bar {
+  background: linear-gradient(
+    180deg,
+    #E0E0E0 0%,
+    #BDBDBD 55%,
+    #9E9E9E 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 8px 16px -6px rgba(23, 23, 23, 0.16);
+}
+
+/* =========================================================
+   Reduced Motion Safeguards
+   ========================================================= */
+@media (prefers-reduced-motion: reduce) {
+  .kr-speck,
+  .kr-live,
+  .kr-fadein,
+  .kr-pop {
+    animation: none !important;
+  }
+}
