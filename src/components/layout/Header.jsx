@@ -24,20 +24,20 @@ function Header() {
     function handleToneChange(event) {
       setHeroTone(event.detail === 'studio' ? 'studio' : 'solid')
     }
-    window.addEventListener('strivo-hero-tone', handleToneChange)
+    window.addEventListener('inspire-hero-tone', handleToneChange)
     return () =>
-      window.removeEventListener('strivo-hero-tone', handleToneChange)
+      window.removeEventListener('inspire-hero-tone', handleToneChange)
   }, [])
 
   useEffect(() => {
     if (!isMenuOpen) {
       document.body.style.overflow = ''
-      if (window.__strivoLenis) window.__strivoLenis.start()
+      if (window.__inspireLenis) window.__inspireLenis.start()
       return undefined
     }
 
     document.body.style.overflow = 'hidden'
-    if (window.__strivoLenis) window.__strivoLenis.stop()
+    if (window.__inspireLenis) window.__inspireLenis.stop()
 
     function onResize() {
       if (window.innerWidth >= 1024) {
@@ -48,7 +48,7 @@ function Header() {
     window.addEventListener('resize', onResize)
     return () => {
       document.body.style.overflow = ''
-      if (window.__strivoLenis) window.__strivoLenis.start()
+      if (window.__inspireLenis) window.__inspireLenis.start()
       window.removeEventListener('resize', onResize)
     }
   }, [isMenuOpen])
@@ -62,7 +62,7 @@ function Header() {
             : 'bg-[#FFFFFF]/96 backdrop-blur-md'
         }`}
       >
-        {/* Left: Black STRIVO Wordmark + 2XL season tag */}
+        {/* Left: Black INSPIRE Wordmark + 2XL season tag */}
         <div className="flex items-baseline gap-3 lg:justify-self-start">
           <Link
             to="/"
@@ -128,7 +128,7 @@ function Header() {
             type="button"
             onClick={() => setIsMenuOpen(true)}
             aria-expanded={isMenuOpen}
-            aria-controls="strivo-mobile-menu"
+            aria-controls="inspire-mobile-menu"
             className="kr-bracket mono cursor-pointer px-1 py-1 text-[#171717] transition-colors hover:text-[#333333] focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#171717] lg:hidden"
           >
             MENU

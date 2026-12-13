@@ -9,7 +9,7 @@ import {
 } from '../utils/cartHelpers'
 import { StoreContext } from './useStore'
 
-const BAG_STORAGE_KEY = 'strivo_bag_v1'
+const BAG_STORAGE_KEY = 'inspire_bag_v1'
 const LEGACY_BAG_STORAGE_KEY = 'kerb_bag_v1'
 
 function loadInitialBag() {

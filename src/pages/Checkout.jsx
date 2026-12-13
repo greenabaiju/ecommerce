@@ -48,7 +48,7 @@ function Checkout() {
     } else {
       setAppliedPromo('')
       setPromoError(
-        'Invalid code. Try STRIVO10 (10% off) or MATCHDAY15 (15% off).',
+        'Invalid code. Try INSPIRE10 (10% off) or MATCHDAY15 (15% off).',
       )
     }
   }
@@ -57,7 +57,7 @@ function Checkout() {
     event.preventDefault()
     if (bagItems.length === 0) return
 
-    const orderNumber = `STR-26${String(Math.floor(1000 + Math.random() * 9000))}`
+    const orderNumber = `INS-26${String(Math.floor(1000 + Math.random() * 9000))}`
     setOrderConfirmation({
       orderNumber,
       email: form.email,
@@ -145,7 +145,7 @@ function Checkout() {
               YOUR BAG IS EMPTY
             </h1>
             <p className="mt-4 text-[15px] text-[#333333]">
-              Pick your STRIVO footwear and UK size before checking out.
+              Pick your INSPIRE footwear and UK size before checking out.
             </p>
             <Link
               to="/shop"
@@ -169,7 +169,7 @@ function Checkout() {
             <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-12">
               {/* Left: Customer & Shipping Form */}
               <form
-                id="strivo-checkout-form"
+                id="inspire-checkout-form"
                 onSubmit={handlePlaceOrder}
                 className="flex flex-col gap-8 lg:col-span-7"
               >
@@ -342,7 +342,7 @@ function Checkout() {
                   <p className="mt-3 text-[14px] leading-relaxed text-[#333333]">
                     Frontend demo checkout — no real payment details are
                     collected or billed. Placing an order generates a simulated
-                    STRIVO confirmation code.
+                    INSPIRE confirmation code.
                   </p>
                 </div>
               </form>
@@ -398,7 +398,7 @@ function Checkout() {
                       type="text"
                       value={promoInput}
                       onChange={(e) => setPromoInput(e.target.value)}
-                      placeholder="Promo code (try STRIVO10)"
+                      placeholder="Promo code (try INSPIRE10)"
                       className="h-11 min-w-0 flex-1 rounded-full border border-[#E0E0E0] bg-[#FFFFFF] px-4 text-[13px] text-[#171717] placeholder:text-[#595959] focus:border-[#171717] focus:outline-none"
                     />
                     <button
@@ -450,7 +450,7 @@ function Checkout() {
 
                   <button
                     type="submit"
-                    form="strivo-checkout-form"
+                    form="inspire-checkout-form"
                     className="kr-shine mt-6 flex h-14 w-full cursor-pointer items-center justify-between rounded-full bg-[#171717] pr-2 pl-6 text-[15px] font-semibold text-[#FFFFFF] transition-colors hover:bg-[#333333]"
                   >
                     <span>Place order · {formatPrice(totals.total)}</span>

@@ -1,17 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { ArrowRight } from 'lucide-react'
 import { useStore } from '../../context/useStore'
 import { STARDUST_SPECKS } from '../../data/sections'
 import { getShoeById, RING_ITEMS } from '../../data/shoes'
 import { formatPrice } from '../../utils/cartHelpers'
 
-gsap.registerPlugin(ScrollTrigger)
-
 const TOTAL_CARDS = RING_ITEMS.length
 const ANGLE_STEP = 360 / TOTAL_CARDS // 45deg per card
-const MAX_SCROLL_ROTATION = (TOTAL_CARDS - 1) * ANGLE_STEP // 315deg across all 8 cards
 
 function wrapDegrees(deg) {
   return ((((deg + 180) % 360) + 360) % 360) - 180
@@ -60,9 +55,8 @@ function ShoeRingCarousel() {
   const [metrics, setMetrics] = useState(computeRingMetrics)
   const [isDragging, setIsDragging] = useState(false)
 
-  // Live animation state kept in refs for smooth 60fps updates without re-renders
+  // Live animation state kept in refs for smooth 60fps manual rotation without re-renders
   const animRef = useRef({
-    scrollProgress: 0,
     dragOffset: 0,
     dragVelocity: 0,
     currentAngle: 0,
@@ -108,7 +102,7 @@ function ShoeRingCarousel() {
     }
   }, [])
 
-  // GSAP ScrollTrigger + 60fps pure CSS 3D cylinder animation loop (matches KERB)
+  // 60fps pure CSS 3D cylinder animation loop driven solely by manual drag/rotation (no scroll rotation)
   useEffect(() => {
     const section = sectionRef.current
     const ring = ringRef.current
@@ -117,16 +111,6 @@ function ShoeRingCarousel() {
     const anim = animRef.current
     let rafId = 0
     let isVisible = true
-
-    const trigger = ScrollTrigger.create({
-      trigger: section,
-      start: 'top top',
-      end: 'bottom bottom',
-      scrub: true,
-      onUpdate: (self) => {
-        anim.scrollProgress = Math.min(Math.max(self.progress, 0), 1)
-      },
-    })
 
     const io = new IntersectionObserver(
       ([entry]) => {
@@ -138,19 +122,26 @@ function ShoeRingCarousel() {
 
     function renderLoop() {
       if (isVisible) {
-        if (!anim.isPointerDown && Math.abs(anim.dragVelocity) > 0.01) {
-          anim.dragOffset += anim.dragVelocity
-          anim.dragVelocity *= 0.92
-          if (Math.abs(anim.dragVelocity) < 0.02) {
+        if (!anim.isPointerDown) {
+          if (Math.abs(anim.dragVelocity) > 0.04) {
+            anim.dragOffset += anim.dragVelocity
+            anim.dragVelocity *= 0.92
+          } else {
             anim.dragVelocity = 0
+            // Gently settle onto the nearest boot card after manual drag momentum finishes
+            const snapped = Math.round(anim.dragOffset / ANGLE_STEP) * ANGLE_STEP
+            if (Math.abs(snapped - anim.dragOffset) > 0.02) {
+              anim.dragOffset += (snapped - anim.dragOffset) * 0.1
+            } else {
+              anim.dragOffset = snapped
+            }
           }
         }
 
-        const targetAngle =
-          -anim.scrollProgress * MAX_SCROLL_ROTATION + anim.dragOffset
+        const targetAngle = anim.dragOffset
 
-        // Smooth interpolation for silky scroll + drag response
-        anim.currentAngle += (targetAngle - anim.currentAngle) * 0.14
+        // Smooth interpolation for responsive manual drag rotation
+        anim.currentAngle += (targetAngle - anim.currentAngle) * 0.16
         anim.pointerTiltX += (anim.targetTiltX - anim.pointerTiltX) * 0.1
 
         ring.style.transform = `translateZ(${-anim.radius}px) rotateX(${anim.pointerTiltX.toFixed(2)}deg) rotateY(${anim.currentAngle.toFixed(2)}deg)`
@@ -182,10 +173,10 @@ function ShoeRingCarousel() {
           setActiveIndex(frontIdx)
         }
 
-        // Sync live scroll percentage HUD (013%..100% matching KERB)
+        // Sync live manual rotation angle HUD (000deg..359deg)
         if (percentRef.current) {
-          const pct = Math.max(13, Math.round(anim.scrollProgress * 100))
-          percentRef.current.textContent = `${String(pct).padStart(3, '0')}%`
+          const deg = ((Math.round(-anim.currentAngle) % 360) + 360) % 360
+          percentRef.current.textContent = `${String(deg).padStart(3, '0')}°`
         }
       }
 
@@ -195,7 +186,6 @@ function ShoeRingCarousel() {
     rafId = window.requestAnimationFrame(renderLoop)
 
     return () => {
-      trigger.kill()
       io.disconnect()
       window.cancelAnimationFrame(rafId)
     }
@@ -226,9 +216,14 @@ function ShoeRingCarousel() {
     if (!anim.moved) {
       anim.moved = true
       setIsDragging(true)
+      try {
+        event.currentTarget.setPointerCapture(event.pointerId)
+      } catch {
+        // Ignore synthetic pointer capture failure
+      }
     }
     anim.lastX = event.clientX
-    const degDelta = dx * 0.28
+    const degDelta = dx * 0.32
     anim.dragOffset += degDelta
     anim.dragVelocity = degDelta
   }
@@ -241,6 +236,26 @@ function ShoeRingCarousel() {
     if (anim.moved) {
       anim.suppressClick = true
       setIsDragging(false)
+      try {
+        event.currentTarget.releasePointerCapture(event.pointerId)
+      } catch {
+        // Ignore already released pointer capture
+      }
+    }
+  }
+
+  function handleKeyDown(event) {
+    const anim = animRef.current
+    if (event.key === 'ArrowRight') {
+      anim.dragVelocity = 0
+      anim.dragOffset =
+        Math.round(anim.dragOffset / ANGLE_STEP) * ANGLE_STEP - ANGLE_STEP
+      event.preventDefault()
+    } else if (event.key === 'ArrowLeft') {
+      anim.dragVelocity = 0
+      anim.dragOffset =
+        Math.round(anim.dragOffset / ANGLE_STEP) * ANGLE_STEP + ANGLE_STEP
+      event.preventDefault()
     }
   }
 
@@ -270,16 +285,18 @@ function ShoeRingCarousel() {
     <section
       id="ring-showcase"
       ref={sectionRef}
-      className="relative h-[415svh] border-b border-[#E0E0E0] bg-[#FFFFFF] text-[#171717]"
+      className="relative h-svh min-h-[680px] border-b border-[#E0E0E0] bg-[#FFFFFF] text-[#171717]"
     >
       <div
         ref={stageRef}
+        tabIndex={0}
+        onKeyDown={handleKeyDown}
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}
         onPointerCancel={handlePointerUp}
         onPointerLeave={handlePointerLeave}
-        className={`kr-grain sticky top-0 flex h-svh w-full flex-col items-center justify-center overflow-hidden bg-[#FFFFFF] select-none touch-pan-y ${
+        className={`kr-grain relative flex h-full w-full flex-col items-center justify-center overflow-hidden bg-[#FFFFFF] select-none touch-pan-y focus:outline-none ${
           isDragging ? 'cursor-grabbing' : 'cursor-grab'
         }`}
       >
@@ -316,13 +333,13 @@ function ShoeRingCarousel() {
           ))}
         </div>
 
-        {/* Giant Faint STRIVO Background Watermark */}
+        {/* Giant Faint INSPIRE Background Watermark */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 z-[1] flex items-center justify-center overflow-hidden"
         >
-          <span className="display text-[24vw] tracking-[0.06em] text-[#171717]/[0.045]">
-            STRIVO
+          <span className="display text-[22vw] tracking-[0.06em] text-[#171717]/[0.045]">
+            INSPIRE
           </span>
         </div>
 
@@ -330,7 +347,7 @@ function ShoeRingCarousel() {
         <div className="pointer-events-none absolute top-[84px] right-5 left-5 z-20 flex items-start justify-between sm:right-8 sm:left-8">
           <div>
             <p className="mono m-0 font-medium text-[#171717]">
-              02 · THE STRIVO COLLECTION
+              02 · THE INSPIRE COLLECTION
             </p>
             <p className="mono mt-0.5 mb-0 text-[#595959]">
               8 PAIRS · ONE RING
@@ -339,7 +356,7 @@ function ShoeRingCarousel() {
           <div className="hidden text-right sm:block">
             <p className="mono m-0 text-[#595959]">360° GALLERY · PRO 26</p>
             <p className="mono mt-0.5 mb-0 text-[#171717]">
-              SCROLL OR DRAG TO TURN &darr;
+              DRAG TO ROTATE 360°
             </p>
           </div>
         </div>
@@ -385,7 +402,7 @@ function ShoeRingCarousel() {
                     </span>
                   </div>
 
-                  {/* Centered Real STRIVO Footwear Silhouette */}
+                  {/* Centered Real INSPIRE Footwear Silhouette */}
                   <div className="relative z-10 my-auto flex w-full flex-1 items-center justify-center py-3">
                     <img
                       ref={(el) => {
@@ -451,7 +468,7 @@ function ShoeRingCarousel() {
           ref={percentRef}
           className="mono pointer-events-none absolute right-8 bottom-8 z-20 hidden text-[#595959] sm:inline"
         >
-          013%
+          000°
         </span>
       </div>
     </section>

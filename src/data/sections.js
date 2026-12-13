@@ -34,26 +34,26 @@ export const STARDUST_SPECKS = [
   { left: '61%', top: '56%', size: 2, dur: '15.2s', delay: '-9.3s', dx: '-10px', o: 0.4 },
 ]
 
-// Section 02 Manifesto tokens (STRIVO copy + 4 inline shoe pop-ins)
+// Section 02 Manifesto tokens (INSPIRE copy + 4 inline shoe pop-ins)
 export const MANIFESTO_TOKENS = [
   { type: 'word', text: 'EVERY' },
   { type: 'word', text: 'STEP.' },
-  { type: 'shoe', src: '/img/shoes/09-side.webp', alt: 'STRIVO Phantom Pro' },
+  { type: 'shoe', src: '/img/shoes/09-side.webp', alt: 'INSPIRE Phantom Pro' },
   { type: 'word', text: 'EVERY' },
   { type: 'word', text: 'STRIKE.', variant: 'grad' },
   { type: 'word', text: 'EVERY' },
-  { type: 'shoe', src: '/img/shoes/05-side.webp', alt: 'STRIVO Urban Knit' },
+  { type: 'shoe', src: '/img/shoes/05-side.webp', alt: 'INSPIRE Urban Knit' },
   { type: 'word', text: 'VICTORY.' },
   { type: 'word', text: 'ENGINEERED' },
   { type: 'word', text: 'FOR' },
-  { type: 'shoe', src: '/img/shoes/07-side.webp', alt: 'STRIVO Oxford Classic' },
+  { type: 'shoe', src: '/img/shoes/07-side.webp', alt: 'INSPIRE Oxford Classic' },
   { type: 'word', text: 'SPEED,', variant: 'hot' },
   { type: 'word', text: 'DESIGNED' },
   { type: 'word', text: 'FOR' },
   { type: 'word', text: 'CONTROL.' },
   { type: 'word', text: 'BUILT' },
   { type: 'word', text: 'TO' },
-  { type: 'shoe', src: '/img/shoes/01-side.webp', alt: 'STRIVO Phantom X' },
+  { type: 'shoe', src: '/img/shoes/01-side.webp', alt: 'INSPIRE Phantom X' },
   { type: 'word', text: 'OWN' },
   { type: 'word', text: 'THE' },
   { type: 'word', text: 'PITCH.', variant: 'lime' },
@@ -63,35 +63,35 @@ export const MANIFESTO_TOKENS = [
 export const STREET_FRAMES = [
   {
     index: '01 / 4',
-    meta: 'STRIVO PHANTOM X · FIRM GROUND, FLOODLIGHTS',
+    meta: 'INSPIRE PHANTOM X · FIRM GROUND, FLOODLIGHTS',
     heading: 'OWN THE PITCH.',
     img: '/img/street-1.webp',
     objectPosition: '50% 62%',
   },
   {
     index: '02 / 4',
-    meta: 'STRIVO VELOCITY PRO · NIGHT SESSION',
+    meta: 'INSPIRE VELOCITY PRO · NIGHT SESSION',
     heading: 'ENGINEERED FOR SPEED.',
     img: '/img/street-2.webp',
     objectPosition: '50% 55%',
   },
   {
     index: '03 / 4',
-    meta: 'STRIVO STRIKER ELITE · WET TURF',
+    meta: 'INSPIRE STRIKER ELITE · WET TURF',
     heading: 'DESIGNED FOR CONTROL.',
     img: '/img/street-3.webp',
     objectPosition: '50% 60%',
   },
   {
     index: '04 / 4',
-    meta: 'STRIVO PHANTOM PRO · MATCHDAY KICKOFF',
+    meta: 'INSPIRE PHANTOM PRO · MATCHDAY KICKOFF',
     heading: 'BUILT TO MAKE EVERY MOVE COUNT.',
     img: '/img/street-4.webp',
     objectPosition: '50% 58%',
   },
 ]
 
-// Section 04 Exact 5 Exploded STRIVO Phantom Pro boot layers (preserving exact vectors)
+// Section 04 Exact 5 Exploded INSPIRE Phantom Pro boot layers (preserving exact vectors)
 export const ANATOMY_PARTS = [
   {
     num: '01',
@@ -178,7 +178,7 @@ export const FOOTER_COLUMNS = [
     ],
   },
   {
-    heading: 'STRIVO',
+    heading: 'INSPIRE',
     links: [
       { label: 'BUILT FOR THE GAME', to: '/about' },
       { label: 'MATCHDAY LAB', to: '/about' },
@@ -187,18 +187,18 @@ export const FOOTER_COLUMNS = [
   },
 ]
 
-// Perched transparent shoes resting atop the giant footer wordmark
+// Perched transparent football boots resting atop the giant INSPIRE footer wordmark
 export const FOOTER_WORDMARK_LETTERS = [
   {
-    letter: 'S',
+    letter: 'I',
     shoeId: 'phantom-x',
     shoeSrc: '/img/shoes/01-side.webp',
-    shoeAlt: 'STRIVO Phantom X perched on S',
+    shoeAlt: 'INSPIRE Phantom X perched on I',
     baseRotate: -9,
-    offsetClass: '-top-[24%] left-[4%] w-[82%]',
+    offsetClass: '-top-[24%] left-[4%] w-[86%]',
   },
   {
-    letter: 'T',
+    letter: 'N',
     shoeId: null,
     shoeSrc: null,
     shoeAlt: '',
@@ -206,15 +206,31 @@ export const FOOTER_WORDMARK_LETTERS = [
     offsetClass: '',
   },
   {
-    letter: 'R',
+    letter: 'S',
     shoeId: 'velocity-pro',
     shoeSrc: '/img/shoes/02-side.webp',
-    shoeAlt: 'STRIVO Velocity Pro perched on R',
+    shoeAlt: 'INSPIRE Velocity Pro perched on S',
     baseRotate: 6,
-    offsetClass: '-top-[22%] left-[8%] w-[84%]',
+    offsetClass: '-top-[22%] left-[7%] w-[86%]',
+  },
+  {
+    letter: 'P',
+    shoeId: null,
+    shoeSrc: null,
+    shoeAlt: '',
+    baseRotate: 0,
+    offsetClass: '',
   },
   {
     letter: 'I',
+    shoeId: 'street-suede',
+    shoeSrc: '/img/shoes/04-side.webp',
+    shoeAlt: 'INSPIRE Street Suede perched on I',
+    baseRotate: -6,
+    offsetClass: '-top-[22%] left-[5%] w-[86%]',
+  },
+  {
+    letter: 'R',
     shoeId: null,
     shoeSrc: null,
     shoeAlt: '',
@@ -222,19 +238,11 @@ export const FOOTER_WORDMARK_LETTERS = [
     offsetClass: '',
   },
   {
-    letter: 'V',
-    shoeId: 'street-suede',
-    shoeSrc: '/img/shoes/04-side.webp',
-    shoeAlt: 'STRIVO Street Suede perched on V',
-    baseRotate: -6,
-    offsetClass: '-top-[22%] left-[6%] w-[84%]',
-  },
-  {
-    letter: 'O',
+    letter: 'E',
     shoeId: 'oxford-classic',
     shoeSrc: '/img/shoes/07-side.webp',
-    shoeAlt: 'STRIVO Oxford Classic perched on O',
+    shoeAlt: 'INSPIRE Oxford Classic perched on E',
     baseRotate: 8,
-    offsetClass: '-top-[23%] left-[6%] w-[84%]',
+    offsetClass: '-top-[23%] left-[5%] w-[86%]',
   },
 ]

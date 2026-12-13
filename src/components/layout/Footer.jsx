@@ -112,13 +112,13 @@ function Footer() {
         </div>
       </div>
 
-      {/* Giant STRIVO Wordmark with Perched Interactive Football Boots */}
+      {/* Giant INSPIRE Wordmark with Perched Interactive Football Boots */}
       <div
         ref={wordmarkRef}
         onPointerMove={handlePointerMove}
         onPointerLeave={handlePointerLeave}
         style={{ '--tilt': 0 }}
-        className="relative mx-auto mt-[14vh] grid max-w-[1600px] grid-cols-6 items-end px-2 select-none sm:mt-[18vh]"
+        className="relative mx-auto mt-[14vh] grid max-w-[1600px] grid-cols-7 items-end px-2 select-none sm:mt-[18vh]"
       >
         {FOOTER_WORDMARK_LETTERS.map((item, idx) => (
           <div
@@ -151,7 +151,7 @@ function Footer() {
             )}
 
             {/* Giant Letter */}
-            <span className="display block text-[min(24vw,360px)] leading-[0.74] text-[#FFFFFF]">
+            <span className="display block text-[min(20.5vw,310px)] leading-[0.74] text-[#FFFFFF]">
               {item.letter}
             </span>
           </div>

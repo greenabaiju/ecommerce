@@ -223,7 +223,7 @@ function NextDropTorch() {
         <img
           ref={litRef}
           src="/img/shoes/09-three.webp"
-          alt="STRIVO next matchday boot preview revealed under torch light"
+          alt="INSPIRE next matchday boot preview revealed under torch light"
           loading="lazy"
           decoding="async"
           draggable="false"

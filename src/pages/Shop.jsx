@@ -59,7 +59,7 @@ function Shop() {
           <div className="flex flex-col gap-6 border-b border-[#E0E0E0] pb-8 lg:flex-row lg:items-end lg:justify-between">
             <div>
               <p className="mono text-[#595959]">
-                STRIVO COLLECTION · {visibleShoes.length} OF {SHOES.length}{' '}
+                INSPIRE COLLECTION · {visibleShoes.length} OF {SHOES.length}{' '}
                 SHOES
               </p>
               <h1 className="display mt-3 mb-0 text-[16vw] text-[#171717] sm:text-[min(7vw,108px)]">

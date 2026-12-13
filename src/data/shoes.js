@@ -16,7 +16,7 @@ export const SHOES = [
   {
     id: 'phantom-x',
     index: '01',
-    name: 'STRIVO Phantom X',
+    name: 'INSPIRE Phantom X',
     category: 'SPORTS',
     categoryLabel: 'Sports Shoes',
     price: 3499,
@@ -40,7 +40,7 @@ export const SHOES = [
   {
     id: 'velocity-pro',
     index: '02',
-    name: 'STRIVO Velocity Pro',
+    name: 'INSPIRE Velocity Pro',
     category: 'SPORTS',
     categoryLabel: 'Sports Shoes',
     price: 4299,
@@ -64,7 +64,7 @@ export const SHOES = [
   {
     id: 'striker-elite',
     index: '03',
-    name: 'STRIVO Striker Elite',
+    name: 'INSPIRE Striker Elite',
     category: 'SPORTS',
     categoryLabel: 'Sports Shoes',
     price: 3899,
@@ -88,7 +88,7 @@ export const SHOES = [
   {
     id: 'street-suede',
     index: '04',
-    name: 'STRIVO Street Suede',
+    name: 'INSPIRE Street Suede',
     category: 'CASUAL',
     categoryLabel: 'Casual Shoes',
     price: 3199,
@@ -112,7 +112,7 @@ export const SHOES = [
   {
     id: 'urban-knit',
     index: '05',
-    name: 'STRIVO Urban Knit',
+    name: 'INSPIRE Urban Knit',
     category: 'CASUAL',
     categoryLabel: 'Casual Shoes',
     price: 2999,
@@ -136,7 +136,7 @@ export const SHOES = [
   {
     id: 'tempo-lifestyle',
     index: '06',
-    name: 'STRIVO Tempo Lifestyle',
+    name: 'INSPIRE Tempo Lifestyle',
     category: 'CASUAL',
     categoryLabel: 'Casual Shoes',
     price: 3299,
@@ -160,7 +160,7 @@ export const SHOES = [
   {
     id: 'oxford-classic',
     index: '07',
-    name: 'STRIVO Oxford Classic',
+    name: 'INSPIRE Oxford Classic',
     category: 'FORMAL',
     categoryLabel: 'Formal Shoes',
     price: 4499,
@@ -184,7 +184,7 @@ export const SHOES = [
   {
     id: 'derby-prime',
     index: '08',
-    name: 'STRIVO Derby Prime',
+    name: 'INSPIRE Derby Prime',
     category: 'FORMAL',
     categoryLabel: 'Formal Shoes',
     price: 4199,
@@ -208,7 +208,7 @@ export const SHOES = [
   {
     id: 'phantom-pro',
     index: '09',
-    name: 'STRIVO Phantom Pro',
+    name: 'INSPIRE Phantom Pro',
     category: 'SPORTS',
     categoryLabel: 'Sports Shoes',
     price: 4799,
@@ -235,7 +235,7 @@ export const SHOES = [
   {
     id: 'sovereign-loafer',
     index: '10',
-    name: 'STRIVO Sovereign Loafer',
+    name: 'INSPIRE Sovereign Loafer',
     category: 'FORMAL',
     categoryLabel: 'Formal Shoes',
     price: 4599,

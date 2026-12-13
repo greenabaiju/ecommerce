@@ -27,7 +27,7 @@ function ProductViewContent({
   const currentIdx = SHOES.findIndex((s) => s.id === shoe.id)
   const prevShoe = SHOES[(currentIdx - 1 + SHOES.length) % SHOES.length]
   const nextShoe = SHOES[(currentIdx + 1) % SHOES.length]
-  const firstWord = shoe.name.replace(/^STRIVO\s+/i, '').split(' ')[0]
+  const firstWord = shoe.name.replace(/^INSPIRE\s+/i, '').split(' ')[0]
 
   // Lock page scrolling while fullscreen ProductView is open
   useEffect(() => {

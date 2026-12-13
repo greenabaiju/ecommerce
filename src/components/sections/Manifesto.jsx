@@ -62,7 +62,7 @@ function Manifesto() {
         {/* Top eyebrows */}
         <div className="flex items-center justify-between">
           <span className="mono text-[#333333]">03 · BUILT FOR THE GAME</span>
-          <span className="mono text-[#595959]">STRIVO MATCHDAY PRO</span>
+          <span className="mono text-[#595959]">INSPIRE MATCHDAY PRO</span>
         </div>
 
         {/* Kinetic scroll-illuminated statement with 4 inline shoes */}

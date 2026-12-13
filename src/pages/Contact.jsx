@@ -6,8 +6,8 @@ import Footer from '../components/layout/Footer'
 const FAQS = [
   {
     id: 'sizing',
-    q: 'HOW DO STRIVO SHOES FIT (UK SIZING)?',
-    a: 'STRIVO footwear runs true to standard UK sizing across Sports, Casual, and Formal silhouettes. If you have wider feet or wear thick match socks, size up 0.5 UK on Firm Ground and Artificial Ground boots.',
+    q: 'HOW DO INSPIRE SHOES FIT (UK SIZING)?',
+    a: 'INSPIRE footwear runs true to standard UK sizing across Sports, Casual, and Formal silhouettes. If you have wider feet or wear thick match socks, size up 0.5 UK on Firm Ground and Artificial Ground boots.',
   },
   {
     id: 'delivery',
@@ -21,7 +21,7 @@ const FAQS = [
   },
   {
     id: 'drops',
-    q: 'WHEN DO LIMITED STRIVO MATCHDAY DROPS LAUNCH?',
+    q: 'WHEN DO LIMITED INSPIRE MATCHDAY DROPS LAUNCH?',
     a: 'Limited matchday colorways unlock every Friday at 10:00. Join the STAY IN THE GAME list in the footer for early access alerts.',
   },
 ]
@@ -46,7 +46,7 @@ function Contact() {
   return (
     <div className="min-h-screen bg-[#FFFFFF] text-[#171717]">
       <main className="mx-auto max-w-[1440px] px-5 pt-28 pb-24 sm:px-8 sm:pt-32">
-        <p className="mono text-[#595959]">SUPPORT · STRIVO PERFORMANCE LAB</p>
+        <p className="mono text-[#595959]">SUPPORT · INSPIRE PERFORMANCE LAB</p>
         <h1 className="display mt-3 mb-0 text-[16vw] text-[#171717] sm:text-[min(8vw,116px)]">
           GET IN TOUCH
         </h1>
@@ -57,7 +57,7 @@ function Contact() {
             <div className="rounded-2xl border border-[#E0E0E0] bg-[#F2F2F2] p-6 sm:p-8">
               <div className="flex items-center gap-2 text-[#171717]">
                 <MapPin className="h-4 w-4" />
-                <span className="mono">STRIVO FLAGSHIP STUDIO</span>
+                <span className="mono">INSPIRE FLAGSHIP STUDIO</span>
               </div>
               <p className="mt-4 text-[22px] font-semibold text-[#171717]">
                 100 Feet Road, Indiranagar, Bengaluru
@@ -66,7 +66,7 @@ function Contact() {
                 Monday – Saturday · 10:00 – 20:00
               </p>
               <p className="mono mt-4 text-[#595959]">
-                SUPPORT@STRIVOFOOTBALL.COM · +91 80 4120 2026
+                SUPPORT@INSPIREFOOTBALL.COM · +91 80 4120 2026
               </p>
             </div>
 
@@ -120,7 +120,7 @@ function Contact() {
                 SEND A MESSAGE
               </h2>
               <p className="mt-2 text-[14px] text-[#595959]">
-                Our STRIVO support team replies within one business day.
+                Our INSPIRE support team replies within one business day.
               </p>
 
               {submitted ? (

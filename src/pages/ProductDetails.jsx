@@ -11,7 +11,7 @@ const PRODUCT_ACCORDION = [
   {
     id: 'build',
     title: 'CONSTRUCTION & MATERIALS',
-    body: 'Crafted across STRIVO Sports, Casual, and Formal standards using precision-knit performance uppers, responsive propulsion plates, breathable linings, and hand-finished calfskin where applicable.',
+    body: 'Crafted across INSPIRE Sports, Casual, and Formal standards using precision-knit performance uppers, responsive propulsion plates, breathable linings, and hand-finished calfskin where applicable.',
   },
   {
     id: 'fit',
@@ -35,7 +35,7 @@ function ProductDetailsContent({ shoe }) {
   const [justAdded, setJustAdded] = useState(false)
   const [openAccordion, setOpenAccordion] = useState('build')
 
-  const firstWord = shoe.name.replace(/^STRIVO\s+/i, '').split(' ')[0]
+  const firstWord = shoe.name.replace(/^INSPIRE\s+/i, '').split(' ')[0]
   const relatedShoes = SHOES.filter((s) => s.id !== shoe.id).slice(0, 4)
 
   function handleAddToBag() {
@@ -359,7 +359,7 @@ function ProductDetails() {
             PAIR NOT IN LINEUP.
           </h1>
           <p className="mt-4 max-w-[44ch] text-[15px] leading-relaxed text-[#333333]">
-            We couldn&apos;t find a STRIVO shoe matching &ldquo;{id}&rdquo;.
+            We couldn&apos;t find an INSPIRE shoe matching &ldquo;{id}&rdquo;.
             Browse all 10 available pairs in our shop.
           </p>
           <div className="mt-7 flex flex-wrap justify-center gap-3">

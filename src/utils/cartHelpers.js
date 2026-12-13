@@ -2,7 +2,7 @@ export const FREE_DELIVERY_THRESHOLD = 4500
 export const STANDARD_DELIVERY_FEE = 199
 export const PRIORITY_COURIER_FEE = 399
 export const PROMO_CODES = {
-  STRIVO10: 0.1,
+  INSPIRE10: 0.1,
   MATCHDAY15: 0.15,
 }
 

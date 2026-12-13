@@ -9,7 +9,7 @@ import {
   updateItemQuantity,
 } from './cartHelpers'
 
-describe('STRIVO catalog & cartHelpers', () => {
+describe('INSPIRE catalog & cartHelpers', () => {
   const phantomX = SHOES.find((s) => s.id === 'phantom-x')
   const velocityPro = SHOES.find((s) => s.id === 'velocity-pro')
 
@@ -69,7 +69,7 @@ describe('STRIVO catalog & cartHelpers', () => {
     expect(bag).toHaveLength(0)
   })
 
-  it('computes realistic INR subtotal, ₹4,500 free delivery threshold, ₹199 delivery fee, and STRIVO promo discounts', () => {
+  it('computes realistic INR subtotal, ₹4,500 free delivery threshold, ₹199 delivery fee, and INSPIRE promo discounts', () => {
     const empty = computeBagTotals([])
     expect(empty.count).toBe(0)
     expect(empty.shipping).toBe(0)
@@ -84,10 +84,10 @@ describe('STRIVO catalog & cartHelpers', () => {
 
     const overThresholdWithPromo = computeBagTotals(
       [{ uid: 'phantom-pro__9', price: 4799, quantity: 2 }],
-      'strivo10',
+      'inspire10',
     )
     expect(overThresholdWithPromo.discount).toBe(960)
-    expect(overThresholdWithPromo.promoApplied).toBe('STRIVO10')
+    expect(overThresholdWithPromo.promoApplied).toBe('INSPIRE10')
     expect(overThresholdWithPromo.shipping).toBe(0)
     expect(overThresholdWithPromo.total).toBe(8638)
 

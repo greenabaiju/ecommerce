@@ -10,7 +10,7 @@ const CAPSULES = [
     category: 'SPORTS',
     title: 'SPORTS SHOES',
     subtitle:
-      'Matte-black knitted STRIVO football boots with bladed traction studs engineered for speed, agility, and clinical matchday control.',
+      'Matte-black knitted INSPIRE football boots with bladed traction studs engineered for speed, agility, and clinical matchday control.',
     streetImg: '/img/street-1.webp',
   },
   {
@@ -36,13 +36,13 @@ function Collections() {
     <div className="min-h-screen bg-[#FFFFFF] text-[#171717]">
       <main className="mx-auto max-w-[1440px] px-5 pt-28 pb-24 sm:px-8 sm:pt-32">
         <p className="mono text-[#595959]">
-          STRIVO FOOTWEAR · THREE CORE CATEGORIES
+          INSPIRE FOOTWEAR · THREE CORE CATEGORIES
         </p>
         <h1 className="display mt-3 mb-0 text-[17vw] text-[#171717] sm:text-[min(8vw,120px)]">
           COLLECTIONS
         </h1>
         <p className="mt-4 max-w-[52ch] text-[16px] leading-relaxed text-[#333333]">
-          Own the Pitch. Define the Game. Explore STRIVO Sports Shoes, Casual
+          Own the Pitch. Define the Game. Explore INSPIRE Sports Shoes, Casual
           Shoes, and Formal Shoes crafted with uncompromising precision.
         </p>
 

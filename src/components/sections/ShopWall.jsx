@@ -19,7 +19,7 @@ function ShopWall() {
         <div className="flex flex-col gap-6 border-b border-[#E0E0E0] pb-8 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <p className="mono text-[#595959]">
-              07 · STRIVO LINEUP · 10 PAIRS
+              07 · INSPIRE LINEUP · 10 PAIRS
             </p>
             <h2 className="display mt-3 mb-0 text-[16vw] text-[#171717] sm:text-[min(8.5vw,132px)]">
               THE GAME CHANGERS

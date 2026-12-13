@@ -22,7 +22,7 @@ export function useLenis(isLocked = false) {
       touchMultiplier: 1.5,
     })
 
-    window.__strivoLenis = lenis
+    window.__inspireLenis = lenis
     document.documentElement.classList.add('lenis')
 
     lenis.on('scroll', ScrollTrigger.update)
@@ -37,13 +37,13 @@ export function useLenis(isLocked = false) {
     return () => {
       gsap.ticker.remove(tick)
       lenis.destroy()
-      delete window.__strivoLenis
+      delete window.__inspireLenis
       document.documentElement.classList.remove('lenis')
     }
   }, [])
 
   useEffect(() => {
-    const lenis = window.__strivoLenis
+    const lenis = window.__inspireLenis
     if (!lenis) return
     if (isLocked) {
       lenis.stop()

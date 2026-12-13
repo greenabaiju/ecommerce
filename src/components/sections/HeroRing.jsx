@@ -163,7 +163,7 @@ function HeroRing() {
       if (document.documentElement.dataset.heroHeaderTone !== tone) {
         document.documentElement.dataset.heroHeaderTone = tone
         window.dispatchEvent(
-          new CustomEvent('strivo-hero-tone', { detail: tone }),
+          new CustomEvent('inspire-hero-tone', { detail: tone }),
         )
       }
     }
@@ -186,7 +186,7 @@ function HeroRing() {
       if (rafId) window.cancelAnimationFrame(rafId)
       document.documentElement.dataset.heroHeaderTone = 'solid'
       window.dispatchEvent(
-        new CustomEvent('strivo-hero-tone', { detail: 'solid' }),
+        new CustomEvent('inspire-hero-tone', { detail: 'solid' }),
       )
     }
   }, [])

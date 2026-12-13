@@ -107,7 +107,7 @@ function StreetLookbook() {
         <div className="pointer-events-none absolute top-[84px] right-5 left-5 z-30 flex items-center justify-between sm:right-8 sm:left-8">
           <span className="mono text-[#FFFFFF]">04 · OWN THE PITCH</span>
           <span className="mono hidden text-[#BDBDBD] sm:inline">
-            TESTED ON REAL PITCHES · STRIVO
+            TESTED ON REAL PITCHES · INSPIRE
           </span>
         </div>
 

@@ -11,12 +11,12 @@ const ProductDetails = lazy(() => import('../pages/ProductDetails'))
 const Checkout = lazy(() => import('../pages/Checkout'))
 
 const ROUTE_TITLES = {
-  '/': 'STRIVO — Own the Pitch. Define the Game.',
-  '/shop': 'Shop All Footwear — STRIVO',
-  '/collections': 'Collections — STRIVO Footwear',
-  '/about': 'About — STRIVO Matchday Lab',
-  '/contact': 'Contact & Sizing FAQ — STRIVO',
-  '/checkout': 'Checkout — STRIVO',
+  '/': 'INSPIRE — Own the Pitch. Define the Game.',
+  '/shop': 'Shop All Footwear — INSPIRE',
+  '/collections': 'Collections — INSPIRE Footwear',
+  '/about': 'About — INSPIRE Matchday Lab',
+  '/contact': 'Contact & Sizing FAQ — INSPIRE',
+  '/checkout': 'Checkout — INSPIRE',
 }
 
 function NotFoundPage() {
@@ -54,10 +54,10 @@ function ScrollAndTitleOnRoute() {
     if (pathname.startsWith('/product/')) {
       const id = pathname.replace('/product/', '')
       const shoe = findShoeById(id)
-      document.title = shoe ? `${shoe.name} — STRIVO` : 'Pair Not Found — STRIVO'
+      document.title = shoe ? `${shoe.name} — INSPIRE` : 'Pair Not Found — INSPIRE'
     } else {
       document.title =
-        ROUTE_TITLES[pathname] || 'Page Not Found — STRIVO'
+        ROUTE_TITLES[pathname] || 'Page Not Found — INSPIRE'
     }
   }, [pathname])
 
@@ -71,8 +71,8 @@ function ScrollAndTitleOnRoute() {
       return () => window.clearTimeout(timer)
     }
 
-    if (window.__strivoLenis) {
-      window.__strivoLenis.scrollTo(0, { immediate: true })
+    if (window.__inspireLenis) {
+      window.__inspireLenis.scrollTo(0, { immediate: true })
     }
     window.scrollTo(0, 0)
     return undefined
@@ -84,7 +84,7 @@ function ScrollAndTitleOnRoute() {
 function RouteFallback() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-[#FFFFFF] text-[#171717]">
-      <span className="mono text-[#595959]">LOADING STRIVO...</span>
+      <span className="mono text-[#595959]">LOADING INSPIRE...</span>
     </div>
   )
 }

@@ -17,7 +17,7 @@ function MobileMenu({ isOpen, links = [], clock, onClose }) {
 
   return (
     <div
-      id="strivo-mobile-menu"
+      id="inspire-mobile-menu"
       role="dialog"
       aria-modal="true"
       aria-label="Menu"
@@ -35,7 +35,7 @@ function MobileMenu({ isOpen, links = [], clock, onClose }) {
           onClick={onClose}
           className="display text-[30px] leading-none text-[#171717] no-underline"
         >
-          STRIVO
+          INSPIRE
         </Link>
         <button
           type="button"

@@ -122,7 +122,7 @@ function BagDrawer() {
                     BAG IS EMPTY
                   </p>
                   <p className="mt-2 max-w-[28ch] text-[14px] leading-relaxed text-[#595959]">
-                    Explore the STRIVO footwear lineup and pick your UK size to
+                    Explore the INSPIRE footwear lineup and pick your UK size to
                     get started.
                   </p>
                   <Link
